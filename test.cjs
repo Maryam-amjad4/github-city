@@ -17,6 +17,7 @@ const ctx = {
   location: { hash: "" },
   AbortSignal,
 };
+ctx.URL = URL;
 vm.createContext(ctx);
 function run(code) {
   return vm.runInContext(code, ctx);
@@ -93,3 +94,27 @@ for (const [type, login, expected] of [
   );
 }
 console.log("PASS shared railways, bot exclusion, unrelated profiles");
+
+const policy = Object.fromEntries(
+  JSON.parse(fs.readFileSync("vercel.json", "utf8")).headers[0].headers.map(
+    ({ key, value }) => [key, value],
+  ),
+);
+const html = fs.readFileSync("dist/index.html", "utf8");
+assert.match(policy["Content-Security-Policy"], /script-src 'self';/);
+assert.match(policy["Content-Security-Policy"], /frame-ancestors 'none'/);
+assert.equal(policy["X-Content-Type-Options"], "nosniff");
+assert.ok(
+  html.includes(
+    policy["Content-Security-Policy"].split("; frame-ancestors")[0],
+  ),
+);
+assert.doesNotMatch(html, /\son\w+\s*=/i);
+assert.equal(
+  run("githubLink('https://github.com/user/project')"),
+  "https://github.com/user/project",
+);
+for (const link of ["http://github.com", "https://example.org", "invalid"]) {
+  assert.equal(run("githubLink(" + JSON.stringify(link) + ")"), "#");
+}
+console.log("PASS browser policy and GitHub link restrictions");

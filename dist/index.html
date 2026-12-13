@@ -3,7 +3,10 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
-  /><title>GitHub City</title>
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src https://api.github.com; base-uri 'none'; object-src 'none'; form-action 'none'"
+  /><meta name="referrer" content="no-referrer" /><title>GitHub City</title>
   <style>
     * {
       box-sizing: border-box;
@@ -478,9 +481,7 @@
     ><button id="reset">Reset</button>
   </div>
   <dialog id="modal" aria-label="City options">
-    <button class="close" aria-label="Close" onclick="this.parentNode.close()">
-      ✕
-    </button>
+    <button class="close" aria-label="Close" id="closeCityDialog">✕</button>
     <div id="content"></div>
   </dialog>
   <link rel="stylesheet" href="town.css" />
@@ -560,11 +561,7 @@
   <script src="trail.js" defer></script>
   <script src="street.js" defer></script>
   <dialog id="saveSheet" aria-labelledby="exportTitle">
-    <button
-      class="close"
-      aria-label="Close preview"
-      onclick="this.parentNode.close()"
-    >
+    <button class="close" aria-label="Close preview" id="closeSaveDialog">
       ✕
     </button>
     <h2 id="exportTitle"></h2>

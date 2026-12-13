@@ -1573,7 +1573,7 @@
       " · " +
       r.stargazers_count +
       ' stars</small><div class="row wrap"><button id="outside">Back to street</button><button id="filesHere">Files</button><a target="_blank" rel="noopener noreferrer" href="' +
-      esc(r.html_url) +
+      githubLink(r.html_url) +
       '">GitHub ↗</a></div>';
     if (window.roam?.current) {
       $("outside").textContent = "Back to city";

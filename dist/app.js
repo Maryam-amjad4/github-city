@@ -8,6 +8,16 @@ const $ = (s) => document.getElementById(s),
     String(v).replace(/[&<>"']/g, (k) => "&#" + k.charCodeAt(0) + ";"),
   day = (r) => r.created_at.slice(0, 10),
   mobile = () => W <= 760;
+function githubLink(value) {
+  try {
+    const url = new URL(value);
+    if (url.origin === "https://github.com" && !url.username && !url.password)
+      return esc(url.href);
+  } catch {}
+  return "#";
+}
+$("closeCityDialog").onclick = () => $("modal").close();
+$("closeSaveDialog").onclick = () => $("saveSheet").close();
 let reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let W,
   H,
@@ -1259,6 +1269,9 @@ async function api(path) {
   if (old && Date.now() - old.when < 600000) return old.data;
   let res = await fetch("https://api.github.com/" + path, {
     signal: AbortSignal.timeout(18000),
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    redirect: "error",
   });
   if (!res.ok)
     throw Error(
@@ -1437,7 +1450,7 @@ function projects() {
             "</small><br>",
         )
         .join("") +
-      '<p>Oldest first. The timeline uses creation dates of projects still visible today. All other details are current snapshots.</p><form onsubmit="return false"><input id=search aria-label="Search projects" placeholder="Project, building, language or owner"></form><small role=status id=matches></small><div id=results></div>',
+      '<p>Oldest first. The timeline uses creation dates of projects still visible today. All other details are current snapshots.</p><div><input id=search aria-label="Search projects" placeholder="Project, building, language or owner"></form><small role=status id=matches></small><div id=results></div>',
   );
   function filter() {
     let q = $("search").value.toLowerCase();
@@ -1537,7 +1550,7 @@ function inspect(r, tour = false) {
       " KB · snapshot " +
       owner.when +
       '</p><div class="row wrap"><button class=go id=land>Browse files</button><a target=_blank rel=noopener href="' +
-      esc(r.html_url) +
+      githubLink(r.html_url) +
       '">GitHub →</a></div><button id=more class=plain>Languages & contributors</button>',
   );
   $("focus").scrollTop = 0;
@@ -1571,8 +1584,8 @@ function inspect(r, tour = false) {
       (c.value
         ?.map(
           (u) =>
-            '<a target=_blank href="' +
-            esc(u.html_url) +
+            '<a target=_blank rel="noopener noreferrer" href="' +
+            githubLink(u.html_url) +
             '">' +
             esc(u.login) +
             "</a> · " +
@@ -1656,18 +1669,18 @@ $("links").onclick = async () => {
         ? "<p>" +
           esc(e.common) +
           ' contributed to both <a target="_blank" rel="noopener" href="' +
-          esc(e.other.html_url) +
+          githubLink(e.other.html_url) +
           '/graphs/contributors">' +
           esc(e.other.full_name) +
           '</a> and <a target="_blank" rel="noopener" href="' +
-          esc(e.repo.html_url) +
+          githubLink(e.repo.html_url) +
           '/graphs/contributors">' +
           esc(e.repo.full_name) +
           "</a>.</p>"
         : "<p>" +
           profiles[e.from].name +
-          ' contributed to <a target=_blank href="' +
-          e.repo.html_url +
+          ' contributed to <a target=_blank rel="noopener noreferrer" href="' +
+          githubLink(e.repo.html_url) +
           '/graphs/contributors">' +
           esc(e.repo.full_name) +
           " →</a></p>",
@@ -1700,7 +1713,7 @@ async function land(r) {
         (data.truncated ? " · partial list" : "") +
         " on " +
         esc(r.default_branch) +
-        '</p><form onsubmit="return false"><input id="find" aria-label="Search files" placeholder="Search files and folders"></form><div id="paths"></div>',
+        '</p><div><input id="find" aria-label="Search files" placeholder="Search files and folders"></div><div id="paths"></div>',
     );
     function find() {
       let q = $("find").value.toLowerCase(),
@@ -1716,7 +1729,7 @@ async function land(r) {
           .map(
             (f) =>
               '<a class=item target=_blank rel=noopener href="' +
-              r.html_url +
+              githubLink(r.html_url) +
               "/blob/" +
               data.sha +
               "/" +
