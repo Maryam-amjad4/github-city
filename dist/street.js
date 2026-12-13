@@ -1541,6 +1541,10 @@
     room = null;
     window.roomProject = null;
     $("street").hidden = true;
+    if (window.roam?.current) {
+      window.roam.returning();
+      return;
+    }
     if (prevFocus?.isConnected && prevFocus !== document.body)
       prevFocus.focus({ preventScroll: true });
     else $("walk").focus();
@@ -1571,7 +1575,10 @@
       ' stars</small><div class="row wrap"><button id="outside">Back to street</button><button id="filesHere">Files</button><a target="_blank" rel="noopener noreferrer" href="' +
       esc(r.html_url) +
       '">GitHub ↗</a></div>';
-    $("outside").onclick = () => begin(r);
+    if (window.roam?.current) {
+      $("outside").textContent = "Back to city";
+      $("outside").onclick = exit;
+    } else $("outside").onclick = () => begin(r);
     if (detour) {
       const saved = detour;
       detour = null;
@@ -1729,6 +1736,15 @@
   window.streetTick = (dt) => {
     if (active) draw(dt);
     return active;
+  };
+  window.worldSprite = (ctx, facing, stride) => {
+    const old = g;
+    try {
+      g = ctx;
+      person(0, 0, shirts[avatar], facing, stride, true);
+    } finally {
+      g = old;
+    }
   };
   window.visitStreet = begin;
   $("walk").onclick = () =>
@@ -1928,7 +1944,8 @@
     }
     let k = direction(e);
     if (e.key === "Escape") {
-      if (room) begin(room);
+      if (room && window.roam?.current) exit();
+      else if (room) begin(room);
       else exit();
       return;
     }
