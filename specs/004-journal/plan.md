@@ -1,0 +1,1 @@
+Render journal as plain UTF-8 text, with a printable layout. Create one object URL per preview and keep it available for retries. Use a separate dialog to preserve prior navigation. Revoke on close with a grace period.

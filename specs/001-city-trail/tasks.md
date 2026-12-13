@@ -1,0 +1,4 @@
+- [x] T001 [US1] Test overlap, empty, ties, missing timestamps and scope.
+- [x] T002 [US1] Implement the selector and readable reasons in dist/trail.js.
+- [x] T003 [US2] Add progress, exit and focus handling to the street.
+- [x] T004 [US2] Exercise profile switching and completion in Chrome and run regression tests.

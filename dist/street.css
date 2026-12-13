@@ -1,0 +1,679 @@
+#street {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background: #193949;
+  --paper: #fff5dc;
+  --fg: #1b283c;
+  color: var(--fg);
+  font-family: monospace;
+}
+#lane {
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: pointer;
+}
+#lane:focus-visible {
+  outline-offset: -5px !important;
+}
+#street button,
+#walk,
+#enterRoom,
+#tryWalk {
+  font-family: monospace;
+  font-weight: bold;
+  line-height: 1.2;
+  border: 2px solid #1b283c;
+  border-radius: 5px;
+  box-shadow: 0 3px #1b283c;
+  min-height: 43px;
+}
+#walk,
+#enterRoom,
+#tryWalk,
+#street #door {
+  background: #ffb548;
+  color: #152238;
+}
+#streetTop,
+#walkBar,
+#walkHelp,
+#streetName {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+#streetTop {
+  top: 16px;
+}
+#walkBar {
+  bottom: max(42px, env(safe-area-inset-bottom));
+  max-width: 97%;
+}
+#walkBar button {
+  touch-action: none;
+  user-select: none;
+  font-size: 19px;
+  min-width: 55px;
+  min-height: 48px;
+}
+#street #door {
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(48vw, 380px);
+}
+#walkHelp {
+  bottom: 7px;
+  font: 14px system-ui;
+  color: #fff;
+  background: #121e32ea;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+#streetName {
+  top: 75px;
+  color: #fff;
+  font: bold 14px monospace;
+  background: #182335db;
+  padding: 6px 10px;
+  max-width: 94%;
+  overflow: hidden;
+  white-space: normal;
+  text-align: center;
+}
+#street button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+#street button:disabled {
+  opacity: 0.7;
+}
+#tryWalk {
+  display: block;
+  margin-top: 12px;
+  width: 100%;
+}
+#enterRoom {
+  margin: 10px 0;
+}
+body:has(#street:not([hidden])) #note {
+  z-index: 8;
+  bottom: 110px;
+}
+body:has(#street:not([hidden]))
+  :is(header, #tools, #bar, #focus, #story, #skip, #sky) {
+  visibility: hidden;
+}
+#streetTop button {
+  font-size: 14px;
+}
+#content .stamp {
+  color: var(--rust);
+  font-weight: bold;
+}
+@media (max-width: 760px) {
+  #streetTop {
+    gap: 3px;
+    top: 9px;
+    width: 99%;
+    flex-wrap: wrap;
+  }
+  #streetTop button {
+    font-size: 12px;
+    padding: 7px;
+    min-width: 0;
+  }
+  #streetName {
+    top: 65px;
+    font-size: 12px;
+  }
+  #walkHelp {
+    display: none;
+  }
+  #walkBar {
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  #tools {
+    top: 102px;
+  }
+  #tools button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  #tools #walk {
+    box-shadow: none;
+  }
+  #tryWalk {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 400px) {
+  #streetTop button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  #tools button {
+    font-size: 11px;
+    padding: 3px;
+  }
+  #tools {
+    gap: 0;
+  }
+  #links {
+    min-width: 0;
+  }
+  #story {
+    max-width: 96%;
+  }
+}
+@media (max-height: 530px) {
+  #walkHelp {
+    display: none;
+  }
+  #walkBar {
+    bottom: 8px;
+  }
+  #streetTop {
+    top: 5px;
+  }
+  #streetName {
+    top: 51px;
+  }
+  #streetTop button {
+    min-height: 36px;
+  }
+}
+#roomCard {
+  position: absolute;
+  z-index: 2;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 2px solid var(--fg);
+  border-radius: 5px;
+  padding: 12px 17px;
+  max-height: 28dvh;
+  overflow: auto;
+  width: min(94%, 660px);
+  font: 15px/1.35 system-ui;
+  overflow-wrap: anywhere;
+}
+#roomCard p,
+#roomCard small,
+#roomCard a {
+  color: #25334a;
+  margin: 4px 0;
+}
+#roomCard .row {
+  margin-top: 8px;
+}
+#route {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--fg);
+}
+@media (max-width: 500px) {
+  #roomCard {
+    max-height: 35dvh;
+  }
+  #roomCard button {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
+#trailStart {
+  position: absolute;
+  bottom: 106px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1b283c;
+  color: #fff5dc;
+  border-color: #fff5dc !important;
+  padding: 8px 18px;
+  white-space: nowrap;
+}
+#street #trailStart:active {
+  transform: translate(-50%, 2px);
+}
+#street #nextStop {
+  background: #ffb548;
+  color: #152238;
+}
+#roomCard:has(.ticket) {
+  max-height: min(57dvh, 380px);
+}
+.ticket {
+  padding-bottom: 8px;
+  border-bottom: 2px dashed #ae956a;
+  margin-bottom: 8px;
+}
+.ticket span {
+  font: bold 13px monospace;
+  color: #155866;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.ticket b {
+  display: block;
+  font-size: 16px;
+}
+#roomCard:has(.ticket) .row {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  padding: 4px 0 6px;
+}
+@media (max-height: 530px) {
+  #trailStart {
+    bottom: 65px;
+  }
+  #roomCard:has(.ticket) {
+    max-height: 72dvh;
+  }
+}
+#portrait {
+  position: static;
+  display: block;
+  width: min(230px, 60vw);
+  height: auto;
+  margin: 12px auto;
+  image-rendering: pixelated;
+  border: 2px solid #1b283c;
+  border-radius: 6px;
+}
+#wardrobe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+}
+#wardrobe label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+#wardrobe select {
+  font-size: 16px;
+  min-height: 44px;
+  width: 100%;
+}
+#street #skipTrip {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffbd4d;
+  color: #1b223b;
+}
+#street:has(#skipTrip:not([hidden]))
+  :is(#streetTop, #walkBar, #walkHelp, #trailStart) {
+  visibility: hidden;
+}
+@media (max-width: 480px) {
+  #streetTop button {
+    padding: 4px;
+    font-size: 11px;
+  }
+  #streetName {
+    top: 104px;
+  }
+  #streetTop {
+    max-width: 315px;
+  }
+}
+#cinema,
+#booth,
+#miniBar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+#cinema {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(94vw, 860px);
+  background: #172239f5;
+  color: #fff8df;
+  padding: 12px 16px;
+  border: 2px solid #f4c667;
+  border-radius: 10px;
+}
+#subtitle {
+  font: 600 17px/1.4 system-ui;
+  text-align: center;
+  overflow-wrap: anywhere;
+  max-height: 18vh;
+  overflow: auto;
+}
+#deck,
+#booth,
+.extras {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#deck input {
+  width: 100%;
+  margin: 5px 0;
+  accent-color: #ffb548;
+}
+#booth {
+  bottom: 7%;
+  width: 94%;
+}
+#deck button,
+#booth button,
+#deck select {
+  font: 600 14px system-ui;
+  padding: 7px 12px;
+  color: #172239;
+  background: #fff5dc;
+}
+#street #advance,
+#street #capture {
+  background: #ffb548;
+}
+#street.showing > :not(#lane, #cinema),
+#street.photo > :not(#lane, #booth) {
+  display: none !important;
+}
+#miniBar {
+  top: 111px;
+  background: #182335ed;
+  color: white;
+  width: 210px;
+  display: grid;
+  text-align: center;
+  gap: 3px;
+  padding: 5px 12px;
+  font: 12px system-ui;
+  border-radius: 5px;
+}
+#miniBar input {
+  accent-color: #ffb548;
+  width: 100%;
+  margin: 0;
+}
+#street:has(#skipTrip:not([hidden])) #miniBar,
+#street:has(#roomCard:not([hidden])) #miniBar {
+  display: none;
+}
+#content details {
+  border-top: 1px solid #948476;
+  padding: 10px 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#content summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 6px 0;
+}
+#content details button,
+#groups button {
+  margin: 5px 4px 4px 0;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  white-space: normal;
+}
+#content input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+}
+#group {
+  margin-top: 8px;
+  width: 100%;
+}
+.bigger
+  :is(
+    #content,
+    #subtitle,
+    #roomCard,
+    #streetName,
+    #walkHelp,
+    #street button,
+    #content button
+  ) {
+  font-size: 19px !important;
+}
+#note:not(:empty) {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  #streetTop {
+    max-width: 365px;
+    gap: 4px;
+  }
+  #streetName {
+    top: 105px;
+    max-height: 43px;
+  }
+  #miniBar {
+    top: 149px;
+  }
+  #cinema {
+    padding: 7px;
+    width: 96vw;
+  }
+  #deck {
+    gap: 4px;
+  }
+  #deck button,
+  #deck select {
+    font-size: 12px;
+    padding: 6px;
+  }
+  #subtitle {
+    font-size: 15px;
+  }
+}
+@media (max-height: 570px) {
+  #miniBar {
+    display: none;
+  }
+  #streetName {
+    top: 54px;
+  }
+  #deck button {
+    min-height: 32px;
+  }
+  #cinema {
+    bottom: 4px;
+    padding: 6px;
+  }
+  #subtitle {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #note:not(:empty) {
+    animation: arrive 0.3s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.1;
+      translate: 0 8px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+#strip {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 16px;
+  image-rendering: pixelated;
+}
+#joystick {
+  display: none;
+}
+@media (pointer: coarse) {
+  #street:not(:has(#roomCard:not([hidden]), #skipTrip:not([hidden])))
+    #joystick {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: 12px;
+    bottom: 90px;
+    width: 92px;
+    height: 55px;
+    touch-action: none;
+    border: 2px solid #fff5dc;
+    border-radius: 50px;
+    background: #172239cc;
+  }
+  #joystick b {
+    width: 38px;
+    height: 38px;
+    border-radius: 100%;
+    background: #ffb548;
+    box-shadow: 0 3px #000;
+  }
+}
+#note.loading:after {
+  display: block;
+  content: "";
+  height: 4px;
+  width: 28%;
+  background: #ffc451;
+  animation: waittrain 1.3s linear infinite alternate;
+}
+@keyframes waittrain {
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (max-width: 760px) {
+  #streetTop {
+    max-width: 340px;
+  }
+  #miniBar {
+    top: 147px;
+  }
+}
+@media (max-height: 600px) {
+  #streetName {
+    display: none;
+  }
+  #streetTop {
+    max-width: 100%;
+  }
+  #cinema {
+    max-height: 46dvh;
+    overflow: auto;
+  }
+}
+#saveSheet {
+  width: min(680px, 96vw);
+  max-height: 91dvh;
+  background: #fffaeb;
+  color: #19273a;
+  padding: 20px;
+}
+#saveSheet h2 {
+  font: 700 21px monospace;
+  overflow-wrap: anywhere;
+  margin: 0 58px 3px 0;
+}
+#saveSheet small {
+  color: #455469;
+}
+#saveSheet .fileView {
+  border: 1px solid #afaa92;
+  max-height: 48dvh;
+  overflow: auto;
+  background: white;
+  margin: 10px 0;
+}
+.fileView img,
+.fileView video {
+  display: block;
+  width: 100%;
+  max-height: 46dvh;
+  object-fit: contain;
+}
+.fileView pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  margin: 14px;
+  font: 15px/1.55 system-ui;
+}
+#saveSheet p {
+  font-size: 14px;
+  margin: 7px 0;
+}
+.fileActions,
+.journalFiles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.fileActions a,
+#content .journalFiles button:first-child {
+  padding: 10px 15px;
+  border-radius: 5px;
+  background: #17584f;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  font-weight: bold;
+  text-decoration: none;
+}
+.journalFiles button {
+  flex: 1;
+  min-width: 108px;
+  font-size: 14px;
+}
+#content .journalFiles button:first-child {
+  justify-content: center;
+}
+#content .journalIntro {
+  border-bottom: 1px dashed #846f50;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+#content .journalIntro p {
+  margin: 6px 0;
+}
+#content .journalIntro progress {
+  width: 100%;
+  accent-color: #17584f;
+  height: 12px;
+}
+@media print {
+  body:has(#saveSheet[open]) > *:not(#saveSheet),
+  #saveSheet > *:not(.fileView) {
+    display: none !important;
+  }
+  body:has(#saveSheet[open]),
+  #saveSheet[open],
+  #saveSheet .fileView {
+    position: static !important;
+    display: block !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    border: 0;
+    background: white;
+    color: black;
+    margin: 0;
+    padding: 0;
+  }
+  #saveSheet::backdrop {
+    background: none;
+    backdrop-filter: none;
+  }
+}

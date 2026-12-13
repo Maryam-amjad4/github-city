@@ -1,0 +1,481 @@
+#skip {
+  position: fixed;
+  top: -120px;
+  left: 12px;
+  z-index: 100;
+  background: var(--paper);
+  padding: 12px;
+}
+#skip:focus {
+  top: 12px;
+}
+:focus-visible,
+form:focus-within {
+  outline: 3px solid #113b93 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #fff !important;
+}
+form input:focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#focus:focus {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+#examples {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0 12px;
+}
+#examples button {
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 14px;
+  background: transparent;
+}
+#examples button:hover,
+button:hover:not(:disabled) {
+  background: #ffdc93 !important;
+  color: #192f40 !important;
+}
+#home #privacy {
+  font-size: 14px;
+  line-height: 1.45;
+}
+#home {
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  top: 54%;
+  width: clamp(370px, 38vw, 510px);
+}
+#home h1 {
+  font-size: clamp(38px, 4.5vw, 64px);
+}
+#home p {
+  margin-bottom: 16px;
+}
+#home label {
+  display: block;
+}
+#home input,
+dialog input {
+  font-size: 16px;
+}
+#formError {
+  font-size: 16px !important;
+  color: #922210 !important;
+  font-weight: 600;
+  margin: 10px 0 !important;
+}
+.night #formError {
+  color: #ffcbba !important;
+}
+#foot {
+  display: none !important;
+}
+#home #hint,
+#home #privacy,
+#focus small,
+#story small,
+dialog small {
+  font-size: 14px;
+}
+button,
+select,
+#tools button,
+#bar button,
+header button,
+header #weather,
+#audioBtn {
+  min-height: 44px;
+  min-width: 44px;
+}
+#motion,
+#audioBtn,
+#weather,
+#light,
+#help {
+  font-size: 14px;
+}
+#info:empty {
+  display: none;
+}
+#motion[aria-pressed="true"] {
+  background: #ffdf9a;
+  color: #173346;
+}
+#focus {
+  max-height: calc(100dvh - 238px);
+  top: 145px;
+  width: min(385px, 41vw);
+  overflow: auto;
+}
+#focus .close,
+dialog .close {
+  width: 44px;
+  height: 44px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0;
+}
+#focus h2 {
+  font-size: 26px;
+}
+dialog {
+  overflow-wrap: anywhere;
+  max-width: 94vw;
+  padding: 24px;
+  max-height: 86dvh;
+}
+dialog h2 {
+  margin-right: 48px;
+}
+dialog .item {
+  font-size: 16px;
+}
+#matches {
+  display: block;
+  margin: 14px 0 4px;
+}
+#bar input {
+  height: 36px;
+}
+#note {
+  max-width: min(90%, 430px);
+  pointer-events: none;
+}
+#clock {
+  touch-action: pan-y;
+}
+#story {
+  overflow-wrap: anywhere;
+}
+#tools button,
+#bar button {
+  font-size: 15px;
+}
+#bar small {
+  color: var(--fg);
+}
+#home form {
+  display: flex;
+}
+@media (max-width: 1000px) {
+  #info {
+    display: none;
+  }
+  #home {
+    padding: 20px;
+  }
+}
+@media (max-width: 760px) {
+  body:has(#home:not([hidden])) {
+    overflow: auto;
+    min-height: 100dvh;
+  }
+  header {
+    top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: space-between;
+  }
+  header .row {
+    max-width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  header #audioBtn {
+    display: block;
+  }
+  header button,
+  #motion,
+  #audioBtn,
+  #weather,
+  #light,
+  #help {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+  header #weather {
+    width: 68px;
+  }
+  #logo {
+    min-height: 30px;
+    font-size: 18px;
+  }
+  #home {
+    position: relative;
+    left: auto;
+    width: 94%;
+    max-height: none;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    padding: 18px;
+    margin: 0 auto 18px;
+  }
+  body:has(#home:not([hidden])) header {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 96%;
+    margin: 6px auto max(170px, 30dvh);
+  }
+  #home h1 {
+    font-size: clamp(27px, 7vw, 38px);
+    margin: 0 0 9px;
+  }
+  #home p {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  #home label {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  #home form {
+    gap: 5px;
+    padding: 4px 4px 4px 8px;
+  }
+  #examples {
+    margin: 12px 0 6px;
+    gap: 4px;
+  }
+  #examples button {
+    flex: 1;
+    padding: 4px;
+  }
+  #tools {
+    top: 103px;
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+  }
+  #tools button,
+  #bar button {
+    font-size: 13px;
+    padding: 4px;
+  }
+  #bar {
+    left: 2%;
+    right: 2%;
+    gap: 3px;
+    justify-content: center;
+    bottom: 5px;
+  }
+  #bar small {
+    font-size: 12px;
+  }
+  #bar #clock {
+    min-width: 28%;
+  }
+  #focus {
+    width: 96%;
+    left: 2%;
+    top: auto;
+    bottom: 116px;
+    max-height: calc(100dvh - 280px);
+    padding: 13px;
+  }
+  #story {
+    bottom: 116px;
+  }
+  #note {
+    bottom: 170px;
+  }
+  dialog {
+    padding: 16px;
+  }
+  #home:before {
+    display: none;
+  }
+}
+@media (max-width: 570px) {
+  header .row {
+    width: 100%;
+  }
+  #bar input {
+    flex-basis: 35%;
+  }
+}
+@media (max-width: 360px) {
+  #home form {
+    flex-wrap: wrap;
+    padding: 6px;
+  }
+  #home input {
+    height: 42px;
+  }
+  #home form button {
+    width: 100%;
+  }
+  header button,
+  #motion,
+  #audioBtn,
+  #weather,
+  #light,
+  #help {
+    font-size: 12px;
+    padding: 2px;
+  }
+  #tools button {
+    font-size: 12px;
+    padding: 3px;
+  }
+}
+@media (max-height: 600px) {
+  #home {
+    transform: translateY(-50%);
+    padding: 14px;
+  }
+  #home p {
+    display: block;
+  }
+  #home label {
+    display: block;
+  }
+  #home #hint {
+    display: block;
+  }
+  #focus {
+    top: 110px;
+    bottom: auto;
+    max-height: calc(100dvh - 195px);
+  }
+  #tools {
+    top: 60px;
+  }
+  header {
+    top: 4px;
+  }
+  #bar {
+    bottom: 3px;
+  }
+  button,
+  select,
+  #tools button,
+  #bar button,
+  header button,
+  header #weather,
+  #audioBtn {
+    min-height: 36px;
+  }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  #home {
+    transform: none;
+  }
+  #tools {
+    top: 91px;
+  }
+  #focus {
+    top: 136px;
+    max-height: calc(100dvh - 230px);
+  }
+}
+@media (forced-colors: active) {
+  button,
+  form,
+  select {
+    border: 1px solid ButtonText;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}
+#enter button,
+#edit button {
+  flex-shrink: 0;
+}
+#home input::placeholder,
+dialog input::placeholder {
+  opacity: 1;
+}
+#home form:focus-within,
+dialog form:focus-within {
+  outline-offset: 2px;
+}
+body:has(#home:not([hidden])) #sky {
+  pointer-events: none;
+}
+@media (max-width: 435px) {
+  header .row {
+    justify-content: space-around;
+  }
+  header #help {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: var(--paper);
+    padding: 2px 10px;
+    min-height: 31px;
+    border: 1px solid var(--fg);
+    border-radius: 6px;
+  }
+  #enter {
+    flex-wrap: wrap;
+    padding: 5px !important;
+  }
+  #enter input {
+    padding-left: 5px;
+    height: 40px;
+  }
+  #enter button {
+    width: 100%;
+    padding: 8px;
+  }
+  #tools button {
+    padding: 2px 3px;
+    font-size: 12px;
+  }
+  #note {
+    bottom: 182px;
+  }
+  #bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #bar #clock {
+    grid-column: 1/4;
+    width: 100%;
+    grid-row: 1;
+  }
+  #bar #date {
+    grid-column: 4/6;
+    grid-row: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  #tools button {
+    font-size: 11.5px;
+    padding: 2px;
+  }
+  #tools {
+    gap: 0;
+  }
+  #bar small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  #tools {
+    top: 94px;
+  }
+  #bar {
+    padding: 1px;
+  }
+  #focus {
+    top: 140px;
+    max-height: calc(100dvh - 228px);
+  }
+}

@@ -1,0 +1,314 @@
+body {
+  --paper: #fff9e9;
+  --fg: #193949;
+  --muted: #385869;
+  --accent: #fc804c;
+  --ink: var(--fg);
+  --rust: #a23316;
+  --line: #19394942;
+  color: var(--fg);
+  background: #66c5d2;
+  font-family: system-ui, sans-serif;
+}
+body.night {
+  --fg: #fff3df;
+  --paper: #212044;
+  --muted: #c1c5ed;
+  --rust: #ffbe87;
+  --line: #ffffff3d;
+}
+#home,
+#tools,
+#bar,
+#focus,
+#story,
+#note,
+dialog {
+  background: var(--paper);
+  border: 2px solid var(--fg);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #17334685;
+  text-shadow: none;
+}
+#home {
+  left: 4%;
+  top: 50%;
+  width: min(36vw, 490px);
+  padding: clamp(20px, 2.6vw, 42px);
+}
+h1,
+h2 {
+  font: 800 clamp(40px, 4.7vw, 81px)/1.01 system-ui;
+  letter-spacing: -0.07em;
+  margin: 0 0 18px;
+}
+h2 {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+#home p,
+#focus p,
+dialog p,
+#story small,
+small,
+#home small,
+#foot {
+  color: var(--muted);
+  font-family: system-ui;
+}
+#home p {
+  font-size: 17px;
+  margin: 0 0 22px;
+}
+#home label {
+  font-weight: 700;
+}
+#home:before {
+  display: none;
+}
+button,
+select,
+form,
+dialog {
+  color: var(--fg);
+  background: var(--paper);
+}
+button,
+select {
+  font-weight: 600;
+  border-radius: 6px;
+}
+form {
+  border: 1px solid var(--fg);
+  border-radius: 7px;
+  padding-left: 10px;
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+button:hover,
+#tools button:hover,
+#bar button:hover,
+#foot button:hover,
+header button:hover {
+  background: #ffdf9a;
+  color: #173346;
+}
+.go {
+  background: var(--accent);
+  border: 1px solid #3a291d;
+  color: #1b2630;
+  font-weight: 700;
+  padding: 12px;
+  font-size: 15px;
+}
+#quick,
+a,
+.tag,
+.plain {
+  color: var(--rust);
+}
+header {
+  left: 4%;
+  right: 4%;
+  top: 20px;
+  z-index: 2;
+}
+#logo {
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -1.2px;
+}
+header .row {
+  gap: 4px;
+}
+header .row,
+#foot .row {
+  background: var(--paper);
+  border: 1.5px solid var(--fg);
+  border-radius: 8px;
+  padding: 2px;
+}
+#info {
+  padding-left: 10px;
+  font-size: 14px;
+}
+#info:empty {
+  display: none;
+}
+#foot {
+  border: none;
+  padding: 0;
+  color: var(--fg);
+  font-weight: 600;
+}
+#tools {
+  top: 86px;
+  left: 4%;
+}
+#bar {
+  bottom: 16px;
+  left: 4%;
+  right: 4%;
+  padding: 5px 10px;
+}
+#bar input {
+  accent-color: #d05029;
+}
+#story {
+  padding: 9px 14px;
+  bottom: 90px;
+  max-width: 36vw;
+}
+#story strong {
+  font: 700 17px system-ui;
+  margin: 0;
+}
+#focus {
+  top: 18%;
+  padding: 22px;
+  right: 4%;
+  width: min(350px, 36vw);
+}
+#focus h2 {
+  margin-top: 15px;
+}
+#note {
+  bottom: 95px;
+}
+@media (max-width: 760px) {
+  #logo {
+    font-size: 15px;
+  }
+  header {
+    top: 9px;
+  }
+  header button {
+    font-size: 12px;
+  }
+  #home {
+    top: auto;
+    bottom: 10%;
+    left: 5%;
+    width: 90%;
+    padding: 17px;
+  }
+  #home h1 {
+    font-size: clamp(28px, 7vw, 44px);
+    margin: 0 0 8px;
+  }
+  #home br {
+    display: none;
+  }
+  #home p {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  #home label {
+    display: none;
+  }
+  #home small {
+    margin-top: 5px;
+    font-size: 12px;
+  }
+  #quick {
+    margin-top: 8px;
+  }
+  #foot {
+    bottom: 1.8%;
+  }
+  #foot .row {
+    padding: 0;
+  }
+  #tools {
+    top: 66px;
+    left: 2%;
+  }
+  #tools button {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+  #story {
+    bottom: 114px;
+    max-width: 91vw;
+    padding: 5px 9px;
+  }
+  #story strong {
+    font-size: 15px;
+  }
+  #bar {
+    bottom: 7px;
+    padding: 3px;
+    left: 2%;
+    right: 2%;
+  }
+  #focus {
+    width: 92vw;
+    bottom: 103px;
+    top: auto;
+    padding: 14px;
+  }
+  #note {
+    bottom: 165px;
+  }
+}
+@media (max-height: 550px) {
+  #home {
+    top: 49%;
+    bottom: auto;
+    transform: translateY(-50%);
+    padding: 12px;
+  }
+  #home h1 {
+    font-size: 24px;
+  }
+  #home br {
+    display: none;
+  }
+  #home label,
+  #home p,
+  #story,
+  #foot {
+    display: none;
+  }
+  #focus {
+    top: 95px;
+    bottom: auto;
+    max-height: 54vh;
+  }
+}
+#weather {
+  border: 0;
+  font-size: 14px;
+  padding: 6px;
+  background: transparent;
+}
+#weather option {
+  background: var(--paper);
+}
+@media (max-width: 760px) {
+  #weather {
+    font-size: 12px;
+    width: 63px;
+    padding: 2px;
+  }
+  header .row {
+    gap: 0;
+  }
+  #logo {
+    font-size: 14px;
+  }
+  header button {
+    padding: 7px 4px;
+  }
+  header {
+    left: 2%;
+    right: 2%;
+  }
+}
+@media (max-width: 390px) {
+  #audioBtn {
+    display: none;
+  }
+}

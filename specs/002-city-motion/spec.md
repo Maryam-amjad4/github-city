@@ -1,0 +1,1 @@
+After a scan, watch individual projects rise in creation order. Skip must immediately reveal all projects. Travel should show the chosen character moving past buildings or flying between islands. Pause motion bypasses both. Change avatar must provide a preview and controls for appearance and a pet.

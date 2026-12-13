@@ -1,0 +1,443 @@
+/* Day tickets and station signs */
+:root {
+  --pine: #124c46;
+  --cream: #fffae9;
+  --rail: #182e3a;
+  --sun: #ffc05a;
+  --caption: #49615e;
+}
+body:not(.night),
+#street {
+  --fg: var(--rail);
+  --paper: var(--cream);
+  --muted: var(--caption);
+  --rust: #94391d;
+  --accent: var(--sun);
+}
+#home,
+dialog,
+#roomCard,
+#cinema {
+  border-radius: 14px;
+  box-shadow:
+    0 5px 0 #142f3f,
+    0 14px 40px #142f3f24;
+}
+#home {
+  padding: clamp(21px, 2.3vw, 34px);
+}
+#home h1 {
+  font:
+    bold clamp(41px, 4.2vw, 67px)/0.99 Georgia,
+    serif;
+  letter-spacing: -0.056em;
+  margin: 18px 0;
+}
+#home p {
+  line-height: 1.45;
+  font-size: 16px;
+}
+#home label {
+  font-size: 14px;
+}
+.lineTag,
+#sceneKind,
+.tear,
+#stops span {
+  font:
+    700 12px/1.4 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.105em;
+}
+.lineTag {
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.railIcon {
+  color: #af4226;
+  letter-spacing: -1px;
+}
+.night .lineTag,
+.night .railIcon {
+  color: var(--sun);
+}
+#home #enter {
+  border: 1.5px solid currentColor;
+  padding: 4px 4px 4px 12px;
+  box-shadow: none;
+}
+#home input {
+  min-width: 0;
+}
+#home .go,
+#street #advance,
+#street #door,
+#street .resumeTrip,
+#guide {
+  background: var(--sun);
+  color: var(--rail);
+  border: 1.5px solid var(--rail);
+  font-weight: 750;
+}
+#home #hint,
+#home #privacy {
+  font-size: 13px;
+  line-height: 1.45;
+  display: block;
+  margin: 8px 0 0;
+}
+.tear {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 19px 0 12px;
+  color: var(--muted);
+}
+.tear:after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed currentColor;
+  opacity: 0.65;
+}
+#home #examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 0;
+}
+#home #examples button {
+  font: 650 14px system-ui;
+  min-height: 44px;
+  box-shadow: none;
+  width: auto;
+  padding: 7px;
+}
+#home #previewTour,
+#street #trailStart,
+#walk {
+  background: var(--pine);
+  color: var(--cream);
+  border-color: var(--rail) !important;
+}
+.localLinks {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+#home .localLinks button {
+  margin: 0;
+  width: auto;
+  font: 600 13px system-ui;
+  padding: 5px 2px;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+  border: none;
+}
+#street button,
+#street select,
+#walk {
+  font: 650 14px/1.2 system-ui;
+  border-radius: 7px;
+  min-height: 43px;
+  box-shadow: 0 2px 0 var(--rail);
+}
+#streetTop {
+  top: 15px;
+  border-radius: 10px;
+  border: 2px solid var(--rail);
+  background: var(--cream);
+  padding: 3px;
+  gap: 1px;
+  box-shadow: 0 3px var(--rail);
+}
+#streetTop button {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 8px 13px;
+  font-size: 14px;
+}
+#street #streetName {
+  top: 82px;
+  font: 700 15px system-ui;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  color: var(--cream);
+  background: var(--rail);
+  padding: 7px 15px;
+}
+#miniBar {
+  top: 16px;
+  left: auto;
+  right: 18px;
+  transform: none;
+  border: 2px solid var(--cream);
+  background: var(--rail);
+  padding: 8px 12px;
+  border-radius: 10px;
+  gap: 3px;
+}
+#street #walkBar button {
+  font-size: 17px;
+  min-height: 46px;
+}
+#street #trailStart {
+  bottom: 105px;
+  border: 2px solid var(--cream) !important;
+  box-shadow: 0 2px var(--rail);
+}
+#street #roomCard {
+  padding: 16px 20px;
+  max-height: 36dvh;
+}
+#roomCard strong,
+#sceneTitle,
+dialog h2 {
+  font:
+    bold 27px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+#roomCard strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#roomCard .row {
+  gap: 8px;
+}
+#roomCard .row button {
+  padding: 7px 11px;
+}
+#street #cinema {
+  background: var(--cream);
+  border: 2px solid var(--rail);
+  color: var(--rail);
+  width: min(94vw, 786px);
+  bottom: max(18px, env(safe-area-inset-bottom));
+  padding: 15px 20px;
+}
+#ticketLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+#sceneKind {
+  color: var(--pine);
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+#sceneTitle {
+  display: block;
+  overflow-wrap: anywhere;
+  max-height: 2.3em;
+  overflow: auto;
+}
+#street #routeMenu {
+  white-space: nowrap;
+  box-shadow: none;
+  background: transparent;
+  color: var(--pine);
+  border: 1px solid #124c4666;
+  padding: 8px 10px;
+}
+#street #subtitle {
+  font: 500 16px/1.45 system-ui;
+  text-align: left;
+  margin: 7px 0 5px;
+  min-height: 2.9em;
+  color: #334955;
+}
+#deck {
+  justify-content: flex-start;
+  gap: 6px;
+}
+#deck input {
+  margin: 0 0 6px;
+  accent-color: var(--pine);
+  height: 16px;
+}
+#deck button,
+#deck select {
+  border: 1px solid #19394955;
+  box-shadow: none;
+  padding: 7px 12px;
+  background: transparent;
+}
+#street #deck #advance {
+  background: var(--sun);
+}
+#street #openStop,
+#street #souvenir {
+  background: var(--pine);
+  color: var(--cream);
+}
+#deck #cut {
+  margin-left: auto;
+}
+#stops {
+  display: grid;
+  gap: 6px;
+}
+#stops button {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  text-align: left;
+  align-items: center;
+  gap: 8px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#stops button[aria-current] {
+  background: var(--sun);
+  color: var(--rail);
+}
+#stops button[aria-current] small {
+  color: var(--rail);
+}
+#stops small {
+  font-size: 12px;
+}
+@media (max-width: 1030px) {
+  #miniBar {
+    top: 126px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 200px;
+    padding: 4px 8px;
+  }
+  #miniBar #strip {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #home {
+    padding: 20px;
+  }
+  #home h1 {
+    font-size: clamp(35px, 9vw, 48px);
+    margin: 10px 0;
+  }
+  #home #examples button {
+    font-size: 13px;
+  }
+  #streetTop {
+    width: max-content;
+    max-width: 98vw;
+    top: 7px;
+  }
+  #streetTop button {
+    font-size: 12px;
+    padding: 6px 7px;
+  }
+  #street #streetName {
+    top: 69px;
+    font-size: 13px;
+    max-height: 50px;
+  }
+  #miniBar {
+    top: 122px;
+  }
+  #street #cinema {
+    padding: 12px 14px;
+    bottom: 12px;
+  }
+  #sceneTitle,
+  #roomCard strong {
+    font-size: 22px;
+  }
+  #street #subtitle {
+    font-size: 15px;
+    min-height: 3em;
+    line-height: 1.35;
+  }
+  #street #deck button,
+  #street #deck select,
+  #street #routeMenu {
+    font-size: 13px;
+    padding: 6px 8px;
+    min-height: 40px;
+  }
+  #deck {
+    gap: 5px;
+  }
+  #street #trailStart {
+    bottom: 83px;
+  }
+  #street #roomCard {
+    max-height: 43dvh;
+  }
+}
+@media (max-width: 395px) {
+  #streetTop button {
+    padding: 5px 4px;
+    font-size: 11.5px;
+  }
+  #home .localLinks button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 339px) {
+  #street #streetName {
+    top: 110px;
+  }
+  #miniBar {
+    display: none;
+  }
+}
+@media (max-height: 580px) {
+  #street #cinema {
+    max-height: 48dvh;
+    bottom: 6px;
+    padding: 7px 12px;
+  }
+  #street #subtitle {
+    min-height: auto;
+    font-size: 14px;
+  }
+  #sceneTitle {
+    font-size: 19px;
+  }
+  #street #trailStart {
+    bottom: 62px;
+  }
+  #miniBar {
+    display: none;
+  }
+}
+#home h1 br {
+  display: block;
+}
+#home #previewTour span {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  margin-right: 2px;
+  vertical-align: -1px;
+}
+@media (max-width: 760px) {
+  body:has(#home:not([hidden])) header {
+    margin-bottom: max(165px, 28dvh);
+  }
+  #home h1 {
+    line-height: 1.03;
+  }
+}
+#street #sceneKind {
+  overflow-wrap: anywhere;
+}
+#ticketLine > div {
+  min-width: 0;
+}
+#street #roomCard .resumeTrip {
+  background: var(--sun);
+  color: var(--rail);
+}

@@ -1,0 +1,1 @@
+Keep the street renderer. Render the film from a bounded set of chapters, reuse the existing date filter and GitHub data, generate souvenirs locally and keep all opt-in progress removable. Group rosters use explicit pages of five.

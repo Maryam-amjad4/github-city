@@ -1,0 +1,1 @@
+Visitors can find the journal, postcard and skyline without expanding sections. Before saving, show the real file, size and filename. Support retries, preview, copying and optional device sharing. Never claim that the browser saved a file. Limit exports to the current visible street.

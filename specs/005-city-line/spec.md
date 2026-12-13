@@ -1,0 +1,1 @@
+A visitor can start an example tour without knowing a username, follow a city’s history, step into a room and resume the journey. Each stop must use the loaded GitHub records. Keep controls readable and keyboard operable at small sizes.
