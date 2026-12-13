@@ -113,6 +113,7 @@ const model = {
   })),
 };
 function paintTown() {
+  const roam = window.roam?.current;
   const home = !profiles.length,
     group = home ? [model] : profiles,
     cols = group.length < 2 ? 1 : mobile() ? 2 : Math.min(3, group.length),
@@ -221,9 +222,15 @@ function paintTown() {
       x = W / 2 + (x - W / 2 - dx) * zoom + dx;
       y = H / 2 + (y - H / 2 - dy) * zoom + dy;
     }
+    if (roam && p.name === roam.user) {
+      n = roam.n;
+      w = roam.scale * (2 * n + 1);
+      x = roam.cx - ((roam.pos[0] - roam.pos[1]) * roam.scale) / 2;
+      y = roam.cy - (roam.pos[0] + roam.pos[1] - 2 * n) * roam.scale * 0.255;
+    }
     return { p, batch, n, w, x, y };
   });
-  if (!home && +$("clock").value === all.length)
+  if (!roam && !home && +$("clock").value === all.length)
     for (let e of edges) {
       let a = areas[e.from],
         b = areas.find((l) => l.p.name === e.repo.owner.login);
@@ -260,6 +267,7 @@ function paintTown() {
     }
   let flag;
   for (let { p, batch, n, w, x, y } of areas) {
+    if (roam && p.name !== roam.user) continue;
     let s = w / (2 * n + 1),
       d = n / 2 + 0.19;
     function P(a, b, z = 0) {
@@ -391,13 +399,18 @@ function paintTown() {
       .sort((l, r) => l.a - r.a || l.b - r.b)
       .forEach((l, j) => (l.repo = batch[j]));
     for (let { a, b, repo: r } of lots.sort((l, r) => l.a + l.b - r.a - r.b)) {
+      if (roam) {
+        r = roam.byLot.get(a + "," + b);
+        const [u, v] = P(a, b, 0);
+        if (u < -s || u > W + s || v < -s || v > H + 3 * s) continue;
+      }
       let on = r && (r === selected || r === hover),
         open = r && (home || seen.has(r)),
         grass = weather === 2 ? "#edfaff" : night ? "#246258" : "#96ce76";
       box(
         a,
         b,
-        0.425,
+        roam ? 0.34 : 0.425,
         0,
         0.047,
         on ? "#ffcb53" : open ? (night ? "#625881" : "#eadbc6") : grass,
@@ -421,6 +434,19 @@ function paintTown() {
         C.translate(0, ground);
         C.scale(1, Math.max(0.02, 1 - (1 - fraction) ** 2));
         C.translate(0, -ground);
+      }
+      if (roam) {
+        const [u, v] = P(a, b, 0);
+        C.save();
+        C.translate(u, v);
+        C.scale(0.65, 0.65);
+        C.translate(-u, -v);
+        if (
+          Math.abs(u - roam.cx) < 0.47 * s &&
+          v > roam.cy &&
+          v < roam.cy + 1.1 * s
+        )
+          C.globalAlpha = 0.24;
       }
       let type = building(r),
         seed = r.id,
@@ -610,6 +636,20 @@ function paintTown() {
         if (night) glow(u, v - s * 0.3, s * 0.25, "#ffc64099");
       }
       if (seed % 3 !== 0) tree(a + 0.35, b + 0.29, 0.16);
+      if (roam) {
+        C.restore();
+        if (
+          (r === roam.star.repo && r.stargazers_count > 0) ||
+          r === roam.first.repo
+        ) {
+          const [mx, my] = P(a, b, (z + 0.4) * 0.65);
+          oval(mx, my, 14, 14, "#173648");
+          C.fillStyle = "#ffd473";
+          C.font = "bold 16px system-ui";
+          C.textAlign = "center";
+          C.fillText(r === roam.first.repo ? "1" : "★", mx, my + 5);
+        }
+      }
       if (rising) {
         C.restore();
         const [cx, cy] = P(a, b, 0);
@@ -626,7 +666,7 @@ function paintTown() {
           );
         }
       }
-      let [X, Y] = P(a, b, z + 0.1);
+      let [X, Y] = P(a, b, (z + 0.1) * (roam ? 0.65 : 1));
       if (!home) {
         points.push({
           repo: r,
@@ -639,6 +679,7 @@ function paintTown() {
       }
     }
     if (!home) {
+      if (roam) continue;
       let title = p.name + "  ·  " + batch.filter((r) => seen.has(r)).length;
       badge(x, y + w * 0.255 + s * 0.36, title, Math.min(tw - 12, 310));
     }
@@ -658,6 +699,7 @@ function paintTown() {
         );
     }
   }
+  if (roam) window.roam.draw();
   if (flag) badge(flag[0], flag[1] - 15, flag[2], 260, true);
   function badge(u, v, title, max, on = false) {
     C.font = "bold " + mSize() + "px monospace";
@@ -1043,6 +1085,7 @@ function frame(ms) {
     if (f >= 1) flight = null;
   }
   points = [];
+  window.roam?.advance(dt);
   paintTown();
   requestAnimationFrame(frame);
 }
@@ -1077,7 +1120,7 @@ sky.onpointermove = (e) => {
   if (drag) {
     let u = e.clientX - drag.x,
       v = e.clientY - drag.y;
-    if (profiles.length) {
+    if (profiles.length && !window.roam?.current) {
       dx = drag.dx + u;
       dy = drag.dy + v;
     }
@@ -1095,7 +1138,9 @@ sky.onpointercancel = () => (drag = null);
 sky.onpointerup = (e) => {
   if (drag && Math.hypot(drag.x - e.clientX, drag.y - e.clientY) < 7) {
     let p = hit(e);
-    if (p?.repo) inspect(p.repo);
+    if (window.roam?.current) {
+      if (p?.repo) window.roam.pick(p.repo);
+    } else if (p?.repo) inspect(p.repo);
     else closePanel();
   }
   drag = null;
@@ -1108,6 +1153,15 @@ function scale(f, x = W / 2, y = H / 2) {
   dy = ((dy - y + H / 2) * target) / a + y - H / 2;
 }
 sky.onwheel = (e) => {
+  if (window.roam?.current) {
+    if (!e.ctrlKey)
+      window.roam.current.scale = clamp(
+        window.roam.current.scale * Math.exp(-e.deltaY * 0.001),
+        42,
+        210,
+      );
+    return;
+  }
   if (profiles.length && !e.ctrlKey && !e.metaKey)
     scale(Math.exp(-e.deltaY * 0.001), e.clientX, e.clientY);
 };
@@ -1798,7 +1852,8 @@ $("motion").onclick = () => {
 };
 motionState();
 onkeydown = (e) => {
-  if (!$("street").hidden || $("saveSheet").open) return;
+  if (window.roam?.current || !$("street").hidden || $("saveSheet").open)
+    return;
   if (
     $("modal").open ||
     !profiles.length ||

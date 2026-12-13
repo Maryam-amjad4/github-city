@@ -1,0 +1,120 @@
+#explore,
+#worldEnter {
+  background: #ffc05a;
+  color: #182e3a;
+  font-weight: 750;
+}
+.roaming :is(header, #tools, #bar, #story, #skip, #note),
+.roaming #streetTop > button:not(#leaveStreet),
+.roaming #leaveStreet {
+  display: none !important;
+}
+.roaming:has(#street:not([hidden])) #world {
+  display: none !important;
+}
+#world {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  color: #182e3a;
+}
+#world > * {
+  position: absolute;
+  pointer-events: auto;
+}
+#world :is(select, button) {
+  background: #fffae9;
+  color: #182e3a;
+  min-height: 43px;
+  font: 600 15px system-ui;
+  border: 1px solid #182e3a44;
+  border-radius: 6px;
+  padding: 7px 11px;
+}
+#world #worldEnter {
+  background: #ffc05a;
+}
+#world #worldEnter:disabled {
+  background: #efe8d5;
+}
+.worldNav,
+.address,
+.directionPad {
+  background: #fffae9;
+  border: 2px solid #182e3a;
+  border-radius: 12px;
+  box-shadow: 0 3px #182e3a;
+  padding: 6px;
+  display: flex;
+  gap: 5px;
+}
+.worldNav {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  max-width: 95vw;
+}
+#island {
+  min-width: 0;
+}
+.address {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  width: min(510px, 94vw);
+  padding: 12px;
+  text-align: center;
+}
+.address > div {
+  display: flex;
+  gap: 6px;
+}
+.address select {
+  min-width: 0;
+  flex: 1;
+}
+.address p {
+  margin: 8px auto 2px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.address small {
+  color: #36505b;
+  font-size: 13px;
+}
+.directionPad {
+  left: 18px;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+}
+#world .directionPad button {
+  font-size: 20px;
+  touch-action: none;
+  user-select: none;
+}
+.directionPad button:first-child {
+  grid-column: 2;
+}
+.directionPad button:nth-child(2) {
+  grid-column: 1;
+}
+@media (max-width: 900px) {
+  .directionPad {
+    bottom: 150px;
+    left: 10px;
+  }
+  .address small {
+    display: none;
+  }
+  #tools button {
+    padding: 4px 2px;
+    font-size: 12px;
+  }
+}
+.roaming #streetTop {
+  display: none !important;
+}

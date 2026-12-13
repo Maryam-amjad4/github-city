@@ -452,9 +452,10 @@
     class="row wrap"
     hidden
   >
-    <button id="walk">Walk</button><button id="add">Profiles</button
-    ><button id="list">Projects</button><button id="filters">Filter</button
-    ><button id="links">Connections</button><button id="share">Export</button>
+    <button id="explore">Explore</button><button id="walk">Street</button
+    ><button id="add">Profiles</button><button id="list">Projects</button
+    ><button id="filters">Filter</button><button id="links">Connections</button
+    ><button id="share">Export</button>
   </div>
   <section
     id="focus"
@@ -578,5 +579,38 @@
     <p class="advice"></p>
   </dialog>
   <script src="saves.js"></script>
+  <section id="world" hidden aria-label="Explore the city">
+    <div class="worldNav">
+      <button id="worldClose">← Map</button
+      ><select id="island" aria-label="Choose city"></select
+      ><button id="worldMinus" aria-label="Zoom out">−</button
+      ><button id="worldPlus" aria-label="Zoom in">+</button>
+    </div>
+    <div
+      class="directionPad"
+      id="roamKeys"
+      tabindex="0"
+      role="group"
+      aria-label="Walk with arrow keys or WASD. E enters a building. Escape opens the map."
+    >
+      <button data-dir="u" aria-label="Walk up">↑</button
+      ><button data-dir="l" aria-label="Walk left">←</button
+      ><button data-dir="d" aria-label="Walk down">↓</button
+      ><button data-dir="r" aria-label="Walk right">→</button>
+    </div>
+    <div class="address">
+      <div>
+        <select id="places" aria-label="Project address"></select
+        ><button id="goPlace">Go</button><button id="worldEnter">Enter</button>
+      </div>
+      <p id="locationStory" role="status"></p>
+      <small
+        >Tap a building to walk there · Move with WASD or arrows · E to
+        enter</small
+      >
+    </div>
+  </section>
+  <link rel="stylesheet" href="world.css" />
   <script src="app.js"></script>
+  <script src="world.js"></script>
 </html>
